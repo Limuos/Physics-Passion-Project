@@ -1212,12 +1212,283 @@
     </section>
 
     <!-- ===================== POST 3 ===================== -->
+    <!-- ===================== POST 3: RESEARCH ===================== -->
     <section class="page" id="post-3" data-title="Post 3">
+      <style>
+        /* ================= Post 3: Research ================= */
+        .rs { max-width: 1150px; margin: 0 auto; }
+        .rs-block { margin-top: 4.5rem; }
+        .rs .section-head { margin-bottom: 1.5rem; }
+        .rs-text { max-width: 46rem; margin: 0 0 1.75rem; }
+        .rs-text p { margin: 0 0 1.1rem; }
+        .rs-text p:last-child { margin-bottom: 0; }
+        .rs-text b { font-family: var(--font-heading); font-weight: 600; color: #111; }
+
+        /* Hero */
+        .rs-hero {
+          position: relative; overflow: hidden; border-radius: 20px; color: #fff;
+          background: linear-gradient(135deg, #1c1c1c 0%, #4a3a44 100%);
+          box-shadow: 0 2px 4px rgba(0,0,0,.06), 0 18px 40px -18px rgba(0,0,0,.45);
+          padding: 2.5rem 2.5rem 2.25rem; border-left: 8px solid var(--footer-bg);
+        }
+        .rs-hero::before, .rs-hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+        .rs-hero::before { width: 360px; height: 360px; right: -100px; top: -150px; background: radial-gradient(circle, rgba(240,96,93,.55), transparent 70%); }
+        .rs-hero::after  { width: 280px; height: 280px; right: 140px; bottom: -150px; background: radial-gradient(circle, rgba(244,166,192,.4), transparent 70%); }
+        .rs-hero > * { position: relative; z-index: 1; }
+        .rs-hero .tag { font-family: var(--font-heading); font-size: .85rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin: 0 0 .5rem; }
+        .rs-hero h2 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); margin: 0 0 .5rem; }
+        .rs-hero p.sub { margin: 0; color: #e6e6e6; font-size: 1.12rem; line-height: 1.6; max-width: 38rem; }
+        .chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+        .chips span {
+          font-family: var(--font-heading); font-size: .92rem; padding: .25rem 1rem; border-radius: 999px;
+          background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+        }
+        .chips span b { color: var(--accent); font-weight: 600; margin-right: .35rem; }
+
+        /* Panel layouts */
+        .rs .mm-panel { margin-top: 0; }
+        .rs-split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 2rem; align-items: center; }
+        .rs-fig { margin: 0; }
+        .rs-fig img {
+          width: 100%; height: auto; border-radius: 16px; background: #fff; border: 3px solid var(--footer-bg);
+          box-shadow: 0 10px 24px -12px rgba(0,0,0,.4);
+        }
+        .rs-fig figcaption {
+          text-align: center; font-size: .98rem; color: #444; margin-top: .8rem;
+        }
+        .rs-joints { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
+
+        /* Range bars */
+        .rb-wrap { padding: .15rem .1rem 0; }
+        .rb { position: relative; height: 14px; border-radius: 999px; background: rgba(28,28,28,.1); overflow: hidden; }
+        .rb i { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--c); }
+        .rb u { position: absolute; top: 0; bottom: 0; width: 3px; background: #1c1c1c; z-index: 2; left: 23.08%; }
+        .rb-lab { display: flex; justify-content: space-between; margin-top: .4rem; font-family: var(--font-heading); font-size: .85rem; color: #555; }
+        .rb-lab b { color: #111; font-weight: 600; }
+        .jr { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .jr .formula { margin: 0; }
+
+        .rs-note {
+          margin: 1.6rem 0 0; padding: .9rem 1.25rem; border-radius: 14px; background: #fff;
+          border-left: 5px solid var(--footer-bg); box-shadow: 0 8px 22px -14px rgba(0,0,0,.35);
+          font-size: 1.08rem; line-height: 1.6; color: #2b2b2b;
+        }
+        .rs-note b { font-family: var(--font-heading); font-weight: 600; color: #111; }
+
+        /* Notation pill */
+        .notation { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; margin: 0 0 1.75rem; }
+        .notation .code {
+          font-family: var(--font-heading); font-size: 1.8rem; font-weight: 600; letter-spacing: .04em; color: #1c1c1c;
+          padding: .15rem 1.4rem; border-radius: 999px; border: 3px solid var(--footer-bg);
+          background: linear-gradient(135deg, #fde4ec, #fff1ea);
+        }
+        .notation .code sub { font-size: 1rem; }
+        .notation p { margin: 0; color: var(--muted); font-size: 1.05rem; line-height: 1.5; max-width: 30rem; }
+
+        /* Table */
+        .tbl-wrap {
+          margin-top: 1.75rem; border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid rgba(0,0,0,.08);
+          box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 18px 40px -22px rgba(0,0,0,.4);
+        }
+        .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        table.specs { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 1.02rem; line-height: 1.4; }
+        .specs thead th {
+          background: #1c1c1c; color: var(--accent); text-align: left; padding: .85rem 1.1rem;
+          font-family: var(--font-heading); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 500;
+        }
+        .specs td { padding: .6rem 1.1rem; border-bottom: 1px solid rgba(0,0,0,.06); vertical-align: middle; }
+        .specs tr.grp td {
+          background: color-mix(in srgb, var(--c) 14%, #fff); font-family: var(--font-heading); font-size: .8rem;
+          letter-spacing: .18em; text-transform: uppercase; font-weight: 600; color: #111; padding: .5rem 1.1rem;
+        }
+        .specs tr.grp td i { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; background: var(--c); margin-right: .6rem; vertical-align: -1px; }
+        .specs tbody tr.j:hover td { background: rgba(244,166,192,.12); }
+        .specs .jn { font-family: var(--font-heading); font-weight: 600; color: #111; white-space: nowrap; }
+        .specs .jn sub { font-size: .75em; }
+        .specs .rg { white-space: nowrap; color: #333; }
+        .fbar { display: flex; align-items: center; gap: .75rem; min-width: 190px; }
+        .fbar .tr { flex: 1; height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 20%, #fff); overflow: hidden; }
+        .fbar .tr i { display: block; height: 100%; border-radius: 999px; background: var(--c); }
+        .fbar span { font-family: var(--font-heading); font-weight: 600; min-width: 4.2rem; text-align: right; }
+        .tbl-cap { text-align: center; color: var(--muted); font-size: 1rem; margin: .75rem 0 0; }
+
+        @media (max-width: 960px) {
+          .rs-hero { padding: 1.75rem 1.5rem; }
+          .rs-split { grid-template-columns: 1fr; }
+          .rs-joints { grid-template-columns: 1fr; max-width: 36rem; margin: 0 auto; }
+        }
+      </style>
+
+      <p class="eyebrow">Research</p>
       <h1 class="page-title">Post 3</h1>
-      <p class="meta">Posted: Month DD, YYYY</p>
-      <div class="prose">
-        <h2>Heading goes here</h2>
-        <p>Write your third post here. Replace this text with your own.</p>
+
+      <div class="rs">
+
+        <!-- Hero -->
+        <div class="rs-hero" style="margin-top:2.5rem">
+          <p class="tag">Research</p>
+          <h2>Elastics &amp; Strings for Robotic Actuators</h2>
+          <p class="sub">What we learned from the human hand, and how it becomes specifications for our robotic end effector.</p>
+          <div class="chips">
+            <span><b>5</b>digits</span>
+            <span><b>14</b>joints</span>
+            <span><b>75 N</b>grip target</span>
+            <span><b>1</b>string per finger</span>
+          </div>
+        </div>
+
+        <!-- 1 -->
+        <div class="rs-block">
+          <div class="section-head"><h2>Human Hands as a Reference</h2><span class="rule" aria-hidden="true"></span></div>
+
+          <div class="mm-panel">
+            <div class="rs-split">
+              <div class="node">
+                <div class="node-head"><span class="ico">1</span>Copying the human hand</div>
+                <div class="node-body">
+                  <div class="row"><b>Multiple joints, one tendon</b><span>To mimic human fingers, every finger needs multiple joints that can flex at least 90 degrees. Luckily, all the joints in a human finger are controlled by the same tendon, which connects to muscles in the forearm.</span></div>
+                  <div class="row"><b>Strings as tendons</b><span>We will use strings to model those tendons. A real hand has no muscles in the fingers, so our motors will sit in the arm, letting us use larger, cheaper and more powerful servos.</span></div>
+                  <div class="row"><b>Elastics to retract</b><span>A human hand pulls tendons by contracting muscles, then relaxes them to pull the finger back. We will use elastic bands to fully retract the fingers, and strings to replicate the force of gripping.</span></div>
+                </div>
+              </div>
+              <figure class="rs-fig">
+                <img class="ph" src="images/tendon-diagram.png" alt="Diagram of the tendons, tendon sheaths and carpal tunnel on a human hand" loading="lazy" />
+                <figcaption>Fig 1: Tendons and connective tissue on a human hand</figcaption>
+              </figure>
+            </div>
+
+            <p class="st-title">Human &rarr; Robot</p>
+            <div class="st-strip">
+              <div class="st"><b>Forearm muscles</b><span>Become servos in the arm.</span></div>
+              <div class="st"><b>Tendons</b><span>Become strings that carry the grip force.</span></div>
+              <div class="st"><b>Muscles relaxing</b><span>Becomes elastics pulling the finger open.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="rs-block">
+          <div class="section-head"><h2>Digit Systems for Movement</h2><span class="rule" aria-hidden="true"></span></div>
+
+          <div class="rs-text">
+            <p>A human hand has four fingers and one opposable thumb, so to replicate a handshake our end effector needs a similar system. Each finger has <b>three joints</b>, each with a different amount of flexion that varies from person to person. Angles are measured from parallel with the palm as zero, and positive means curling inward.</p>
+          </div>
+
+          <div class="mm-panel">
+            <div class="rs-joints">
+              <div class="node">
+                <div class="node-head"><span class="ico">M</span>MCP Joint</div>
+                <div class="node-body">
+                  <div class="row"><b>Metacarpophalangeal</b><span>The joint closest to the palm, the large knuckles.</span></div>
+                  <div class="jr"><span class="formula">+90&deg; inward</span><span class="formula">&minus;30&deg; back</span></div>
+                  <div class="rb-wrap"><div class="rb"><i style="left:0;width:92.31%"></i><u></u></div><div class="rb-lab"><span>&minus;30&deg;</span><span><b>0&deg;</b></span><span>+90&deg;</span></div></div>
+                </div>
+              </div>
+
+              <div class="node pink">
+                <div class="node-head"><span class="ico">P</span>PIP Joint</div>
+                <div class="node-body">
+                  <div class="row"><b>Proximal Interphalangeal</b><span>The joint in the middle of the finger.</span></div>
+                  <div class="jr"><span class="formula">&lt; +90&deg; inward</span><span class="formula">&minus;(0&ndash;5)&deg; back</span></div>
+                  <div class="rb-wrap"><div class="rb"><i style="left:19.23%;width:73.08%"></i><u></u></div><div class="rb-lab"><span>&minus;30&deg;</span><span><b>0&deg;</b></span><span>+90&deg;</span></div></div>
+                </div>
+              </div>
+
+              <div class="node dark">
+                <div class="node-head"><span class="ico">D</span>DIP Joint</div>
+                <div class="node-body">
+                  <div class="row"><b>Distal Interphalangeal</b><span>The joint closest to the fingertip.</span></div>
+                  <div class="jr"><span class="formula">~ +50&deg; inward</span><span class="formula">&minus;(0&ndash;5)&deg; back</span></div>
+                  <div class="rb-wrap"><div class="rb"><i style="left:19.23%;width:42.31%"></i><u></u></div><div class="rb-lab"><span>&minus;30&deg;</span><span><b>0&deg;</b></span><span>+90&deg;</span></div></div>
+                </div>
+              </div>
+
+              <div class="node sky">
+                <div class="node-head"><span class="ico">T</span>The Thumb</div>
+                <div class="node-body">
+                  <div class="row"><b>Two joints, more freedom</b><span>The MCP and IP joints match the fingers, but muscles in the palm allow mild rotation, large abduction and adduction, and pivoting near the wrist.</span></div>
+                  <div class="row"><b>Our simplification</b><span>That is complicated to model, so the thumb will sit in the best position for a handshake with only the MCP and IP joints.</span></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="rs-note"><b>What about spreading the fingers?</b> All fingers can abduct and adduct (split and join horizontally), but the effect on a handshake is negligible, so we are leaving it out.</p>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="rs-block">
+          <div class="section-head"><h2>Joint Specifications</h2><span class="rule" aria-hidden="true"></span></div>
+
+          <div class="notation">
+            <span class="code">MCP<sub>2</sub></span>
+            <p>Every joint is named after its human equivalent, with the finger number as a subscript. This one is the MCP joint on the index finger.</p>
+          </div>
+
+          <div class="rs-text">
+            <p>Force targets come from the average human grip strength of about <b>300 N</b>, taking roughly a quarter to a third of it. That is likely too much for a comfortable handshake, but values can be lowered later. They are here so we can find a component with that level of force output.</p>
+            <p>The 75 N total is split between the four fingers. The thumb has less travel, so converting torque into linear force gives it a stronger push for the same torque. That matters because the thumb opposes all four fingers and needs similar force to them.</p>
+          </div>
+
+          <div class="tl-stats">
+            <div class="stat"><p class="k">Human grip</p><p class="v">~300 N</p><p class="s">Average strength</p><div class="meter"><i style="width:100%"></i></div></div>
+            <div class="stat"><p class="k">Our target</p><p class="v">75 N</p><p class="s">Split between four fingers</p><div class="meter"><i style="width:25%"></i></div></div>
+            <div class="stat"><p class="k">Each finger joint</p><p class="v">18.75 N</p><p class="s">75 N &divide; 4 fingers</p><div class="meter"><i style="width:6.25%"></i></div></div>
+            <div class="stat"><p class="k">Thumb joint</p><p class="v">40 N</p><p class="s">Opposes all four fingers</p><div class="meter"><i style="width:13.33%"></i></div></div>
+          </div>
+
+          <div class="tbl-wrap">
+            <div class="tbl-scroll">
+              <table class="specs">
+                <thead>
+                  <tr><th scope="col">Joint</th><th scope="col">Max &amp; min inward flexion</th><th scope="col">Max force at end of finger</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="grp" style="--c:#f0605d"><td colspan="3"><i></i>Thumb (1)</td></tr>
+                  <tr class="j" style="--c:#f0605d"><td class="jn">MCP<sub>1</sub></td><td class="rg">+90&deg; , &minus;30&deg;</td><td><div class="fbar"><div class="tr"><i style="width:100%"></i></div><span>40 N</span></div></td></tr>
+                  <tr class="j" style="--c:#f0605d"><td class="jn">IP<sub>1</sub></td><td class="rg">+90&deg; , &minus;5&deg;</td><td><div class="fbar"><div class="tr"><i style="width:100%"></i></div><span>40 N</span></div></td></tr>
+
+                  <tr class="grp" style="--c:#e07a95"><td colspan="3"><i></i>Index finger (2)</td></tr>
+                  <tr class="j" style="--c:#e07a95"><td class="jn">MCP<sub>2</sub></td><td class="rg">+90&deg; , &minus;20&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                  <tr class="j" style="--c:#e07a95"><td class="jn">PIP<sub>2</sub></td><td class="rg">+95&deg; , &minus;2&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                  <tr class="j" style="--c:#e07a95"><td class="jn">DIP<sub>2</sub></td><td class="rg">+60&deg; , &minus;0&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+
+                  <tr class="grp" style="--c:#7fc4e6"><td colspan="3"><i></i>Middle finger (3)</td></tr>
+                  <tr class="j" style="--c:#7fc4e6"><td class="jn">MCP<sub>3</sub></td><td class="rg">+90&deg; , &minus;20&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                  <tr class="j" style="--c:#7fc4e6"><td class="jn">PIP<sub>3</sub></td><td class="rg">+95&deg; , &minus;2&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                  <tr class="j" style="--c:#7fc4e6"><td class="jn">DIP<sub>3</sub></td><td class="rg">+60&deg; , &minus;0&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+
+                  <tr class="grp" style="--c:#4a3a44"><td colspan="3"><i></i>Ring finger (4)</td></tr>
+                  <tr class="j" style="--c:#4a3a44"><td class="jn">MCP<sub>4</sub></td><td class="rg">+90&deg; , &minus;20&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                  <tr class="j" style="--c:#4a3a44"><td class="jn">PIP<sub>4</sub></td><td class="rg">+95&deg; , &minus;2&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                  <tr class="j" style="--c:#4a3a44"><td class="jn">DIP<sub>4</sub></td><td class="rg">+60&deg; , &minus;0&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+
+                  <tr class="grp" style="--c:#f2b84b"><td colspan="3"><i></i>Little finger (5)</td></tr>
+                  <tr class="j" style="--c:#f2b84b"><td class="jn">MCP<sub>5</sub></td><td class="rg">+90&deg; , &minus;20&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                  <tr class="j" style="--c:#f2b84b"><td class="jn">PIP<sub>5</sub></td><td class="rg">+95&deg; , &minus;2&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                  <tr class="j" style="--c:#f2b84b"><td class="jn">DIP<sub>5</sub></td><td class="rg">+60&deg; , &minus;0&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="tbl-cap">Table 1: Joint flexion and force specifications for all joints</p>
+        </div>
+
+        <!-- 4 -->
+        <div class="rs-block">
+          <div class="dq2" style="margin-top:0">
+            <div class="dq2-head">
+              <span class="q" aria-hidden="true">4</span>
+              <div><h3>Translating to Robotic Joints</h3><p>Hinge design</p></div>
+            </div>
+            <ol class="qlist2">
+              <li>All hinges must be robust enough to withstand 20&ndash;40 N of force.</li>
+              <li>The maximum speed of each finger is quite moderate, so a basic pin-slot design with metal pins on 3D printed parts is sufficient.</li>
+              <li>Design of the first finger has begun in CAD, to be 3D printed and tested.</li>
+            </ol>
+          </div>
+        </div>
+
       </div>
     </section>
 
