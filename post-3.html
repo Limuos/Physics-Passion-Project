@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Physics Passion Project" />
+  <title>Post 3 · Physics Passion Project</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:wght@400;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/post-3.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- NAVIGATION: this is repeated in every .html file, so change tabs in all of them. -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" data-link>Physics Passion Project</a>
+
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <nav aria-label="Main">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" data-link>Homepage</a></li>
+          <li><a href="post-1.html" data-link>Post 1</a></li>
+          <li><a href="post-2.html" data-link>Post 2</a></li>
+          <li><a href="post-3.html" data-link class="active" aria-current="page">Post 3</a></li>
+          <li><a href="post-4.html" data-link>Post 4</a></li>
+          <li><a href="post-5.html" data-link>Post 5</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page active" id="post-3" data-title="Post 3">
+
+      <p class="eyebrow">Research</p>
+      <h1 class="page-title">Post 3</h1>
+
+      <div class="rs">
+
+        <!-- Hero -->
+        <div class="rs-hero" style="margin-top:2.5rem">
+          <p class="tag">Research</p>
+          <h2>Elastics &amp; Strings for Robotic Actuators</h2>
+          <p class="sub">What we learned from the human hand, and how it becomes specifications for our robotic end effector.</p>
+          <div class="chips">
+            <span><b>5</b>digits</span>
+            <span><b>14</b>joints</span>
+            <span><b>75 N</b>grip target</span>
+            <span><b>1</b>string per finger</span>
+          </div>
+        </div>
+
+        <!-- 1 -->
+        <div class="rs-block">
+          <div class="section-head"><h2>Human Hands as a Reference</h2><span class="rule" aria-hidden="true"></span></div>
+
+          <div class="mm-panel">
+            <div class="rs-split">
+              <div class="node">
+                <div class="node-head"><span class="ico">1</span>Copying the human hand</div>
+                <div class="node-body">
+                  <div class="row"><b>Multiple joints, one tendon</b><span>To mimic human fingers, every finger needs multiple joints that can flex at least 90 degrees. Luckily, all the joints in a human finger are controlled by the same tendon, which connects to muscles in the forearm.</span></div>
+                  <div class="row"><b>Strings as tendons</b><span>We will use strings to model those tendons. A real hand has no muscles in the fingers, so our motors will sit in the arm, letting us use larger, cheaper and more powerful servos.</span></div>
+                  <div class="row"><b>Elastics to retract</b><span>A human hand pulls tendons by contracting muscles, then relaxes them to pull the finger back. We will use elastic bands to fully retract the fingers, and strings to replicate the force of gripping.</span></div>
+                </div>
+              </div>
+              <figure class="rs-fig">
+                <img class="ph" src="images/tendon-diagram.png" alt="Diagram of the tendons, tendon sheaths and carpal tunnel on a human hand" loading="lazy" />
+                <figcaption>Fig 1: Tendons and connective tissue on a human hand</figcaption>
+              </figure>
+            </div>
+
+            <p class="st-title">Human &rarr; Robot</p>
+            <div class="st-strip">
+              <div class="st"><b>Forearm muscles</b><span>Become servos in the arm.</span></div>
+              <div class="st"><b>Tendons</b><span>Become strings that carry the grip force.</span></div>
+              <div class="st"><b>Muscles relaxing</b><span>Becomes elastics pulling the finger open.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="rs-block">
+          <div class="section-head"><h2>Digit Systems for Movement</h2><span class="rule" aria-hidden="true"></span></div>
+
+          <div class="rs-text">
+            <p>A human hand has four fingers and one opposable thumb, so to replicate a handshake our end effector needs a similar system. Each finger has <b>three joints</b>, each with a different amount of flexion that varies from person to person. Angles are measured from parallel with the palm as zero, and positive means curling inward.</p>
+          </div>
+
+          <div class="mm-panel">
+            <div class="rs-joints">
+              <div class="node">
+                <div class="node-head"><span class="ico">M</span>MCP Joint</div>
+                <div class="node-body">
+                  <div class="row"><b>Metacarpophalangeal</b><span>The joint closest to the palm, the large knuckles.</span></div>
+                  <div class="jr"><span class="formula">+90&deg; inward</span><span class="formula">&minus;30&deg; back</span></div>
+                  <div class="rb-wrap"><div class="rb"><i style="left:0;width:92.31%"></i><u></u></div><div class="rb-lab"><span>&minus;30&deg;</span><span><b>0&deg;</b></span><span>+90&deg;</span></div></div>
+                </div>
+              </div>
+
+              <div class="node pink">
+                <div class="node-head"><span class="ico">P</span>PIP Joint</div>
+                <div class="node-body">
+                  <div class="row"><b>Proximal Interphalangeal</b><span>The joint in the middle of the finger.</span></div>
+                  <div class="jr"><span class="formula">&lt; +90&deg; inward</span><span class="formula">&minus;(0&ndash;5)&deg; back</span></div>
+                  <div class="rb-wrap"><div class="rb"><i style="left:19.23%;width:73.08%"></i><u></u></div><div class="rb-lab"><span>&minus;30&deg;</span><span><b>0&deg;</b></span><span>+90&deg;</span></div></div>
+                </div>
+              </div>
+
+              <div class="node dark">
+                <div class="node-head"><span class="ico">D</span>DIP Joint</div>
+                <div class="node-body">
+                  <div class="row"><b>Distal Interphalangeal</b><span>The joint closest to the fingertip.</span></div>
+                  <div class="jr"><span class="formula">~ +50&deg; inward</span><span class="formula">&minus;(0&ndash;5)&deg; back</span></div>
+                  <div class="rb-wrap"><div class="rb"><i style="left:19.23%;width:42.31%"></i><u></u></div><div class="rb-lab"><span>&minus;30&deg;</span><span><b>0&deg;</b></span><span>+90&deg;</span></div></div>
+                </div>
+              </div>
+
+              <div class="node sky">
+                <div class="node-head"><span class="ico">T</span>The Thumb</div>
+                <div class="node-body">
+                  <div class="row"><b>Two joints, more freedom</b><span>The MCP and IP joints match the fingers, but muscles in the palm allow mild rotation, large abduction and adduction, and pivoting near the wrist.</span></div>
+                  <div class="row"><b>Our simplification</b><span>That is complicated to model, so the thumb will sit in the best position for a handshake with only the MCP and IP joints.</span></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="rs-note"><b>What about spreading the fingers?</b> All fingers can abduct and adduct (split and join horizontally), but the effect on a handshake is negligible, so we are leaving it out.</p>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="rs-block">
+          <div class="section-head"><h2>Joint Specifications</h2><span class="rule" aria-hidden="true"></span></div>
+
+          <div class="notation">
+            <span class="code">MCP<sub>2</sub></span>
+            <p>Every joint is named after its human equivalent, with the finger number as a subscript. This one is the MCP joint on the index finger.</p>
+          </div>
+
+          <div class="rs-text">
+            <p>Force targets come from the average human grip strength of about <b>300 N</b>, taking roughly a quarter to a third of it. That is likely too much for a comfortable handshake, but values can be lowered later. They are here so we can find a component with that level of force output.</p>
+            <p>The 75 N total is split between the four fingers. The thumb has less travel, so converting torque into linear force gives it a stronger push for the same torque. That matters because the thumb opposes all four fingers and needs similar force to them.</p>
+          </div>
+
+          <div class="tl-stats">
+            <div class="stat"><p class="k">Human grip</p><p class="v">~300 N</p><p class="s">Average strength</p><div class="meter"><i style="width:100%"></i></div></div>
+            <div class="stat"><p class="k">Our target</p><p class="v">75 N</p><p class="s">Split between four fingers</p><div class="meter"><i style="width:25%"></i></div></div>
+            <div class="stat"><p class="k">Each finger joint</p><p class="v">18.75 N</p><p class="s">75 N &divide; 4 fingers</p><div class="meter"><i style="width:6.25%"></i></div></div>
+            <div class="stat"><p class="k">Thumb joint</p><p class="v">40 N</p><p class="s">Opposes all four fingers</p><div class="meter"><i style="width:13.33%"></i></div></div>
+          </div>
+
+          <div class="tbl-wrap">
+            <div class="tbl-scroll">
+              <table class="specs">
+                <thead>
+                  <tr><th scope="col">Joint</th><th scope="col">Max &amp; min inward flexion</th><th scope="col">Max force at end of finger</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="grp" style="--c:#f0605d"><td colspan="3"><i></i>Thumb (1)</td></tr>
+                  <tr class="j" style="--c:#f0605d"><td class="jn">MCP<sub>1</sub></td><td class="rg">+90&deg; , &minus;30&deg;</td><td><div class="fbar"><div class="tr"><i style="width:100%"></i></div><span>40 N</span></div></td></tr>
+                  <tr class="j" style="--c:#f0605d"><td class="jn">IP<sub>1</sub></td><td class="rg">+90&deg; , &minus;5&deg;</td><td><div class="fbar"><div class="tr"><i style="width:100%"></i></div><span>40 N</span></div></td></tr>
+
+                  <tr class="grp" style="--c:#e07a95"><td colspan="3"><i></i>Index finger (2)</td></tr>
+                  <tr class="j" style="--c:#e07a95"><td class="jn">MCP<sub>2</sub></td><td class="rg">+90&deg; , &minus;20&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                  <tr class="j" style="--c:#e07a95"><td class="jn">PIP<sub>2</sub></td><td class="rg">+95&deg; , &minus;2&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                  <tr class="j" style="--c:#e07a95"><td class="jn">DIP<sub>2</sub></td><td class="rg">+60&deg; , &minus;0&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+
+                  <tr class="grp" style="--c:#7fc4e6"><td colspan="3"><i></i>Middle finger (3)</td></tr>
+                  <tr class="j" style="--c:#7fc4e6"><td class="jn">MCP<sub>3</sub></td><td class="rg">+90&deg; , &minus;20&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                  <tr class="j" style="--c:#7fc4e6"><td class="jn">PIP<sub>3</sub></td><td class="rg">+95&deg; , &minus;2&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                  <tr class="j" style="--c:#7fc4e6"><td class="jn">DIP<sub>3</sub></td><td class="rg">+60&deg; , &minus;0&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+
+                  <tr class="grp" style="--c:#4a3a44"><td colspan="3"><i></i>Ring finger (4)</td></tr>
+                  <tr class="j" style="--c:#4a3a44"><td class="jn">MCP<sub>4</sub></td><td class="rg">+90&deg; , &minus;20&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                  <tr class="j" style="--c:#4a3a44"><td class="jn">PIP<sub>4</sub></td><td class="rg">+95&deg; , &minus;2&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                  <tr class="j" style="--c:#4a3a44"><td class="jn">DIP<sub>4</sub></td><td class="rg">+60&deg; , &minus;0&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+
+                  <tr class="grp" style="--c:#f2b84b"><td colspan="3"><i></i>Little finger (5)</td></tr>
+                  <tr class="j" style="--c:#f2b84b"><td class="jn">MCP<sub>5</sub></td><td class="rg">+90&deg; , &minus;20&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                  <tr class="j" style="--c:#f2b84b"><td class="jn">PIP<sub>5</sub></td><td class="rg">+95&deg; , &minus;2&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                  <tr class="j" style="--c:#f2b84b"><td class="jn">DIP<sub>5</sub></td><td class="rg">+60&deg; , &minus;0&deg;</td><td><div class="fbar"><div class="tr"><i style="width:46.875%"></i></div><span>18.75 N</span></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="tbl-cap">Table 1: Joint flexion and force specifications for all joints</p>
+        </div>
+
+        <!-- 4 -->
+        <div class="rs-block">
+          <div class="dq2" style="margin-top:0">
+            <div class="dq2-head">
+              <span class="q" aria-hidden="true">4</span>
+              <div><h3>Translating to Robotic Joints</h3><p>Hinge design</p></div>
+            </div>
+            <ol class="qlist2">
+              <li>All hinges must be robust enough to withstand 20&ndash;40 N of force.</li>
+              <li>The maximum speed of each finger is quite moderate, so a basic pin-slot design with metal pins on 3D printed parts is sufficient.</li>
+              <li>Design of the first finger has begun in CAD, to be 3D printed and tested.</li>
+            </ol>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 &middot; Physics Passion Project</p>
+  </footer>
+
+  <button class="to-top" id="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+  </button>
+
+  <script src="js/photos.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>

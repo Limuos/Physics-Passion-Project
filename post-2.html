@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Physics Passion Project" />
+  <title>Post 2 · Physics Passion Project</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:wght@400;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- NAVIGATION: this is repeated in every .html file, so change tabs in all of them. -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" data-link>Physics Passion Project</a>
+
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <nav aria-label="Main">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" data-link>Homepage</a></li>
+          <li><a href="post-1.html" data-link>Post 1</a></li>
+          <li><a href="post-2.html" data-link class="active" aria-current="page">Post 2</a></li>
+          <li><a href="post-3.html" data-link>Post 3</a></li>
+          <li><a href="post-4.html" data-link>Post 4</a></li>
+          <li><a href="post-5.html" data-link>Post 5</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page active" id="post-2" data-title="Post 2">
+      <p class="eyebrow">Project Timeline</p>
+      <h1 class="page-title">Post 2</h1>
+      <p class="meta">Posted: Month DD, YYYY</p>
+
+      <div class="tl" id="tl">
+        <p class="tl-intro">Our plan from now until the pre-deadline, task by task. The lighter bar is the planned window and the solid colour shows how much is actually done.</p>
+
+        <div class="tl-stats" id="tl-stats" aria-live="polite"></div>
+
+        <div class="tl-bar">
+          <div class="legend" id="tl-legend" aria-label="Phase colours"></div>
+          <div class="tl-actions">
+            <button class="btn edit-only primary" id="tl-add" type="button">+ Add task</button>
+            <button class="btn edit-only" id="tl-export" type="button">Copy data</button>
+            <button class="btn edit-only danger" id="tl-reset" type="button">Reset</button>
+            <label class="switch">
+              <input type="checkbox" id="tl-edit" />
+              <span class="tg" aria-hidden="true"></span>
+              <span>Edit mode</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="gantt-wrap">
+          <div class="gantt-scroll">
+            <div class="gantt" id="gantt" role="table" aria-label="Project timeline"></div>
+          </div>
+        </div>
+
+        <p class="tl-note edit-only" id="tl-note">Click any bar to change its dates or progress. Edits are saved in this browser only. To make them show for everyone, press &ldquo;Copy data&rdquo; and paste it over <code>DEFAULT_TASKS</code> in the code.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 &middot; Physics Passion Project</p>
+  </footer>
+
+  <button class="to-top" id="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+  </button>
+
+  <!-- Edit dialog for the timeline -->
+  <dialog class="edit" id="tl-dialog">
+    <div class="edit-head"><h3 id="tl-dialog-title">Edit task</h3></div>
+    <form class="edit-form" id="tl-form" method="dialog" novalidate>
+      <div class="field">
+        <label for="f-name">Task</label>
+        <input type="text" id="f-name" maxlength="90" required />
+      </div>
+      <div class="field">
+        <label for="f-phase">Phase</label>
+        <select id="f-phase"></select>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="f-start">Start</label>
+          <input type="date" id="f-start" required />
+        </div>
+        <div class="field">
+          <label for="f-end">End</label>
+          <input type="date" id="f-end" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-pct">Progress</label>
+        <div class="range-line">
+          <input type="range" id="f-pct" min="0" max="100" step="5" value="0" />
+          <output id="f-pct-out" for="f-pct">0%</output>
+        </div>
+        <div class="quick">
+          <button type="button" data-pct="0">0%</button>
+          <button type="button" data-pct="25">25%</button>
+          <button type="button" data-pct="50">50%</button>
+          <button type="button" data-pct="75">75%</button>
+          <button type="button" data-pct="100">Done</button>
+        </div>
+      </div>
+      <p class="edit-err" id="f-err" role="alert"></p>
+      <div class="edit-btns">
+        <button type="button" class="btn danger" id="f-delete">Delete</button>
+        <div class="r">
+          <button type="button" class="btn" id="f-cancel">Cancel</button>
+          <button type="submit" class="btn primary" id="f-save">Save</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/nav.js"></script>
+  <script src="js/timeline.js"></script>
+</body>
+</html>

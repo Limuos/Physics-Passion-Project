@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Physics Passion Project" />
+  <title>Post 1 · Physics Passion Project</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:wght@400;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- ===================== ILLUSTRATION LIBRARY =====================
+       Drawn pictures for each topic. They are built into the page (no downloads),
+       so they always load. Each card below pulls one in with <use href="#ill-...">. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1c1c"/><stop offset="1" stop-color="#4a3a44"/></linearGradient>
+      <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f5"/><stop offset="1" stop-color="#f9d6e2"/></linearGradient>
+      <linearGradient id="g-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9c2"/><stop offset="1" stop-color="#f4a6c0"/></linearGradient>
+      <linearGradient id="g-space" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1026"/><stop offset="1" stop-color="#3b2563"/></linearGradient>
+      <linearGradient id="g-blush" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde4ec"/><stop offset="1" stop-color="#f4a6c0"/></linearGradient>
+      <linearGradient id="g-planet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0605d"/><stop offset="1" stop-color="#f4a6c0"/></linearGradient>
+    </defs>
+
+    <!-- Robotics: robot arm + gear -->
+    <symbol id="ill-robot" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="url(#g-dark)"/>
+      <circle cx="105" cy="115" r="30" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="7 7" opacity=".3"/>
+      <circle cx="105" cy="115" r="14" fill="none" stroke="#fff" stroke-width="4" opacity=".3"/>
+      <rect x="150" y="225" width="100" height="20" rx="6" fill="#fff" opacity=".9"/>
+      <line x1="200" y1="225" x2="200" y2="165" stroke="#f0605d" stroke-width="16" stroke-linecap="round"/>
+      <circle cx="200" cy="165" r="13" fill="#f4a6c0"/>
+      <line x1="200" y1="165" x2="265" y2="105" stroke="#f4a6c0" stroke-width="14" stroke-linecap="round"/>
+      <circle cx="265" cy="105" r="11" fill="#f0605d"/>
+      <line x1="265" y1="105" x2="302" y2="128" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <line x1="265" y1="105" x2="292" y2="82" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="302" cy="198" r="9" fill="#f4a6c0" opacity=".7"/>
+      <circle cx="125" cy="205" r="6" fill="#f0605d" opacity=".8"/>
+    </symbol>
+
+    <!-- Volleyball: ball + net -->
+    <symbol id="ill-volleyball" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="url(#g-sky)"/>
+      <rect x="40" y="228" width="320" height="40" fill="#fff" opacity=".55"/>
+      <g stroke="#1c1c1c" stroke-width="1.5" opacity=".35">
+        <line x1="40" y1="238" x2="360" y2="238"/><line x1="40" y1="248" x2="360" y2="248"/><line x1="40" y1="258" x2="360" y2="258"/>
+        <line x1="80" y1="228" x2="80" y2="268"/><line x1="120" y1="228" x2="120" y2="268"/><line x1="160" y1="228" x2="160" y2="268"/><line x1="200" y1="228" x2="200" y2="268"/><line x1="240" y1="228" x2="240" y2="268"/><line x1="280" y1="228" x2="280" y2="268"/><line x1="320" y1="228" x2="320" y2="268"/>
+      </g>
+      <rect x="74" y="215" width="8" height="70" rx="3" fill="#1c1c1c"/>
+      <rect x="318" y="215" width="8" height="70" rx="3" fill="#1c1c1c"/>
+      <circle cx="200" cy="130" r="68" fill="#fff" stroke="#1c1c1c" stroke-width="4"/>
+      <g fill="none" stroke="#f0605d" stroke-width="5" stroke-linecap="round">
+        <path d="M200 62 C 245 95 245 165 200 198"/>
+        <path d="M140 95 C 180 105 215 135 225 190"/>
+        <path d="M262 105 C 232 120 195 130 155 178"/>
+      </g>
+    </symbol>
+
+    <!-- Piano: keys + note -->
+    <symbol id="ill-piano" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="url(#g-dark)"/>
+      <ellipse cx="150" cy="86" rx="11" ry="8" transform="rotate(-20 150 86)" fill="#f0605d"/>
+      <line x1="160" y1="83" x2="160" y2="52" stroke="#f0605d" stroke-width="4" stroke-linecap="round"/>
+      <path d="M160 52 q16 4 14 20" fill="none" stroke="#f0605d" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="232" cy="76" rx="9" ry="7" transform="rotate(-20 232 76)" fill="#f4a6c0"/>
+      <line x1="241" y1="73" x2="241" y2="48" stroke="#f4a6c0" stroke-width="3.5" stroke-linecap="round"/>
+      <g fill="#fafafa" stroke="#1c1c1c" stroke-width="2">
+        <rect x="81" y="105" width="34" height="130" rx="3"/><rect x="115" y="105" width="34" height="130" rx="3"/><rect x="149" y="105" width="34" height="130" rx="3"/><rect x="183" y="105" width="34" height="130" rx="3"/><rect x="217" y="105" width="34" height="130" rx="3"/><rect x="251" y="105" width="34" height="130" rx="3"/><rect x="285" y="105" width="34" height="130" rx="3"/>
+      </g>
+      <g fill="#1c1c1c">
+        <rect x="105" y="105" width="20" height="80" rx="3"/><rect x="139" y="105" width="20" height="80" rx="3"/><rect x="207" y="105" width="20" height="80" rx="3"/><rect x="241" y="105" width="20" height="80" rx="3"/><rect x="275" y="105" width="20" height="80" rx="3"/>
+      </g>
+    </symbol>
+
+    <!-- Photography: camera -->
+    <symbol id="ill-camera" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="url(#g-blush)"/>
+      <rect x="160" y="88" width="70" height="28" rx="6" fill="#1c1c1c"/>
+      <rect x="95" y="108" width="210" height="125" rx="18" fill="#1c1c1c"/>
+      <rect x="95" y="128" width="210" height="14" fill="#f0605d" opacity=".9"/>
+      <circle cx="200" cy="178" r="46" fill="#2d2d2d" stroke="#f4a6c0" stroke-width="6"/>
+      <circle cx="200" cy="178" r="30" fill="#4a4a4a"/>
+      <circle cx="200" cy="178" r="14" fill="#1c1c1c"/>
+      <circle cx="212" cy="165" r="6" fill="#fff" opacity=".85"/>
+      <rect x="112" y="116" width="26" height="9" rx="3" fill="#f4a6c0"/>
+      <circle cx="278" cy="124" r="5" fill="#fff"/>
+    </symbol>
+
+    <!-- Space: planet, ring, stars -->
+    <symbol id="ill-space" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="url(#g-space)"/>
+      <g fill="#fff">
+        <circle cx="30" cy="40" r="1.8"/><circle cx="85" cy="70" r="1.3"/><circle cx="120" cy="30" r="2"/><circle cx="170" cy="60" r="1.2"/><circle cx="240" cy="35" r="1.8"/><circle cx="290" cy="65" r="1.3"/><circle cx="350" cy="30" r="2"/><circle cx="375" cy="95" r="1.4"/><circle cx="55" cy="130" r="1.5"/><circle cx="330" cy="150" r="1.5"/><circle cx="40" cy="225" r="1.8"/><circle cx="100" cy="265" r="1.3"/><circle cx="190" cy="255" r="1.6"/><circle cx="305" cy="240" r="1.4"/><circle cx="370" cy="270" r="1.8"/><circle cx="260" cy="280" r="1.2"/>
+      </g>
+      <ellipse cx="200" cy="150" rx="100" ry="24" transform="rotate(-18 200 150)" fill="none" stroke="#f4a6c0" stroke-width="7" opacity=".55"/>
+      <circle cx="200" cy="150" r="56" fill="url(#g-planet)"/>
+      <path d="M150 140 q50 -12 100 6" fill="none" stroke="#fff" stroke-width="5" opacity=".25" stroke-linecap="round"/>
+      <path d="M148 165 q55 -8 104 8" fill="none" stroke="#fff" stroke-width="4" opacity=".2" stroke-linecap="round"/>
+      <circle cx="305" cy="82" r="11" fill="#f4a6c0"/>
+      <circle cx="301" cy="78" r="3" fill="#fff" opacity=".4"/>
+    </symbol>
+
+    <!-- Rock climbing: wall + climber -->
+    <symbol id="ill-climbing" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="url(#g-warm)"/>
+      <rect x="60" y="0" width="280" height="300" fill="#4a3b3b"/>
+      <rect x="60" y="0" width="140" height="150" fill="#54443f" opacity=".7"/>
+      <rect x="200" y="150" width="140" height="150" fill="#54443f" opacity=".7"/>
+      <g>
+        <ellipse cx="105" cy="75" rx="12" ry="9" fill="#f4a6c0"/><ellipse cx="290" cy="60" rx="11" ry="8" fill="#fff" opacity=".8"/><ellipse cx="300" cy="145" rx="12" ry="9" fill="#f0605d"/><ellipse cx="100" cy="170" rx="11" ry="8" fill="#fff" opacity=".8"/><ellipse cx="115" cy="245" rx="12" ry="9" fill="#f0605d"/><ellipse cx="295" cy="250" rx="11" ry="8" fill="#f4a6c0"/>
+        <ellipse cx="164" cy="92" rx="12" ry="9" fill="#f0605d"/><ellipse cx="236" cy="78" rx="12" ry="9" fill="#f4a6c0"/><ellipse cx="170" cy="230" rx="12" ry="9" fill="#f4a6c0"/><ellipse cx="238" cy="208" rx="12" ry="9" fill="#f0605d"/>
+      </g>
+      <g stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <line x1="200" y1="112" x2="200" y2="176"/>
+        <polyline points="164,92 180,118 200,128"/>
+        <polyline points="236,78 220,110 200,128"/>
+        <polyline points="170,230 182,200 200,176"/>
+        <polyline points="238,208 224,190 200,176"/>
+      </g>
+      <circle cx="200" cy="96" r="14" fill="#fff"/>
+    </symbol>
+
+    <!-- Planes: biplane -->
+    <symbol id="ill-plane" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="url(#g-sky)"/>
+      <g fill="#fff" opacity=".8">
+        <ellipse cx="95" cy="75" rx="38" ry="12"/><ellipse cx="120" cy="68" rx="24" ry="11"/><ellipse cx="300" cy="235" rx="42" ry="12"/><ellipse cx="270" cy="228" rx="26" ry="11"/>
+      </g>
+      <polygon points="125,148 92,112 110,112 140,140" fill="#f0605d"/>
+      <rect x="92" y="136" width="42" height="7" rx="3" fill="#1c1c1c"/>
+      <ellipse cx="205" cy="150" rx="82" ry="17" fill="#f0605d"/>
+      <circle cx="200" cy="142" r="9" fill="#fde4ec"/>
+      <line x1="165" y1="112" x2="165" y2="168" stroke="#1c1c1c" stroke-width="3"/>
+      <line x1="238" y1="112" x2="238" y2="168" stroke="#1c1c1c" stroke-width="3"/>
+      <rect x="135" y="102" width="130" height="11" rx="5" fill="#1c1c1c"/>
+      <rect x="140" y="165" width="120" height="11" rx="5" fill="#1c1c1c"/>
+      <line x1="215" y1="166" x2="228" y2="196" stroke="#1c1c1c" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="228" cy="200" r="9" fill="#1c1c1c"/>
+      <ellipse cx="290" cy="150" rx="4" ry="32" fill="#1c1c1c"/>
+      <circle cx="288" cy="150" r="6" fill="#f4a6c0"/>
+    </symbol>
+
+    <!-- Cars and ATVs: ATV -->
+    <symbol id="ill-atv" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="url(#g-warm)"/>
+      <rect x="0" y="228" width="400" height="72" fill="#4a3b3b"/>
+      <g fill="#5d4b48"><ellipse cx="90" cy="252" rx="26" ry="5"/><ellipse cx="310" cy="262" rx="30" ry="5"/></g>
+      <rect x="132" y="150" width="140" height="42" rx="14" fill="#f0605d"/>
+      <rect x="176" y="134" width="62" height="16" rx="8" fill="#1c1c1c"/>
+      <line x1="256" y1="152" x2="270" y2="120" stroke="#1c1c1c" stroke-width="6" stroke-linecap="round"/>
+      <line x1="258" y1="119" x2="292" y2="119" stroke="#1c1c1c" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="278" cy="172" r="6" fill="#fff"/>
+      <circle cx="130" cy="200" r="32" fill="#1c1c1c"/>
+      <circle cx="130" cy="200" r="32" fill="none" stroke="#4a4a4a" stroke-width="6" stroke-dasharray="5 5"/>
+      <circle cx="130" cy="200" r="14" fill="#f4a6c0"/>
+      <circle cx="272" cy="200" r="32" fill="#1c1c1c"/>
+      <circle cx="272" cy="200" r="32" fill="none" stroke="#4a4a4a" stroke-width="6" stroke-dasharray="5 5"/>
+      <circle cx="272" cy="200" r="14" fill="#f4a6c0"/>
+    </symbol>
+
+    <!-- Karate: gi + black belt -->
+    <symbol id="ill-karate" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="url(#g-dark)"/>
+      <rect x="108" y="78" width="184" height="162" rx="14" fill="#fff"/>
+      <path d="M158 78 L200 152 L242 78 Z" fill="#d9d9d9"/>
+      <path d="M158 78 L200 152" stroke="#bdbdbd" stroke-width="3" fill="none"/>
+      <path d="M242 78 L200 152" stroke="#bdbdbd" stroke-width="3" fill="none"/>
+      <polygon points="196,188 178,238 196,234 206,188" fill="#1c1c1c"/>
+      <polygon points="204,188 216,236 234,230 212,188" fill="#1c1c1c"/>
+      <rect x="108" y="163" width="184" height="24" fill="#1c1c1c"/>
+      <rect x="260" y="163" width="32" height="24" fill="#f0605d" opacity=".9"/>
+      <rect x="186" y="156" width="28" height="38" rx="5" fill="#1c1c1c" stroke="#f4a6c0" stroke-width="2"/>
+    </symbol>
+
+    <!-- Saxophone -->
+    <symbol id="ill-sax" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="url(#g-blush)"/>
+      <path d="M148 64 Q184 54 202 86" fill="none" stroke="#1c1c1c" stroke-width="9" stroke-linecap="round"/>
+      <path d="M202 86 L204 188 Q204 238 246 238 Q284 238 286 198" fill="none" stroke="#f0605d" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="286" cy="190" rx="23" ry="10" fill="#f4a6c0" stroke="#f0605d" stroke-width="5"/>
+      <g fill="#fff" stroke="#1c1c1c" stroke-width="2">
+        <circle cx="204" cy="112" r="7"/><circle cx="204" cy="138" r="7"/><circle cx="204" cy="164" r="7"/><circle cx="204" cy="190" r="7"/>
+      </g>
+      <circle cx="248" cy="238" r="6" fill="#fff" stroke="#1c1c1c" stroke-width="2"/>
+      <rect x="140" y="58" width="18" height="12" rx="3" fill="#1c1c1c" transform="rotate(-12 149 64)"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- NAVIGATION: this is repeated in every .html file, so change tabs in all of them. -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" data-link>Physics Passion Project</a>
+
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <nav aria-label="Main">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" data-link>Homepage</a></li>
+          <li><a href="post-1.html" data-link class="active" aria-current="page">Post 1</a></li>
+          <li><a href="post-2.html" data-link>Post 2</a></li>
+          <li><a href="post-3.html" data-link>Post 3</a></li>
+          <li><a href="post-4.html" data-link>Post 4</a></li>
+          <li><a href="post-5.html" data-link>Post 5</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page active" id="post-1" data-title="Post 1">
+      <p class="eyebrow">Driving Questions</p>
+      <h1 class="page-title">Post 1</h1>
+      <p class="meta">Posted: Month DD, YYYY</p>
+
+      <div class="p1">
+        <p class="p1-intro">Two project ideas: the physics behind each, what we could show off, and the driving questions that would guide the work.</p>
+
+        <!-- ================= PROJECT A: BALL BALANCING MACHINE ================= -->
+        <div class="proj">
+          <div class="banner">
+            <div class="art">
+              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#ill-robot"/></svg>
+              <img class="ph" src="images/ballbalancer.png" alt="Ping pong ball balancing robot" style="object-position: 50% 55%;" loading="lazy" />
+            </div>
+            <div class="txt">
+              <p class="tag">Project Idea A</p>
+              <h2>Ball Balancing Machine</h2>
+              <p class="sub">A tilting plate that uses sensors, motors and control to keep a ping pong ball centred.</p>
+            </div>
+          </div>
+
+          <div class="mm-panel">
+            <div class="grid4">
+              <div class="hub"><div class="circle">
+                <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#ill-robot"/></svg>
+                <img class="ph" src="images/ballbalancer.png" alt="" style="object-position: 50% 55%;" loading="lazy" />
+              </div></div>
+
+              <div class="node">
+                <div class="node-head"><span class="ico">1</span>Motion &amp; Forces</div>
+                <div class="node-body">
+                  <div class="row"><b>Torque and rotational motion</b><span>Motors pivot the plate. The ball rolls, mixing translation and rotation, and a hollow ball&rsquo;s moment of inertia changes how fast it accelerates.</span></div>
+                  <div class="row"><b>Forces on an incline</b><span>At tilt angle &theta;, gravity&rsquo;s pull along the plate changes, so the ball&rsquo;s acceleration is roughly proportional to the tilt.</span></div>
+                  <div class="row"><b>Friction and resistance</b><span>Decides how fast the ball settles, turns and stops, and how much tilt is needed.</span></div>
+                </div>
+              </div>
+
+              <div class="node pink">
+                <div class="node-head"><span class="ico">2</span>Control &amp; Structure</div>
+                <div class="node-body">
+                  <div class="row"><b>Equilibrium</b><span>A ball on a flat plate is unstable. Any small push sends it away, so the robot has to keep adjusting.</span></div>
+                  <div class="row"><b>Feedback control</b><span>A camera or touch sensor tracks the ball&rsquo;s position so the motors can adjust in real time.</span></div>
+                  <div class="row"><b>Kinematics</b><span>A three-arm design needs inverse kinematics to find the angle each motor must reach to tilt in any direction.</span></div>
+                </div>
+              </div>
+
+              <div class="node dark">
+                <div class="node-head"><span class="ico">A</span>Engineering Angle</div>
+                <div class="node-body">
+                  <div class="row q">How fast does the robot respond?</div>
+                  <div class="row q">How precise does the tilt need to be, and how does that affect ball stability?</div>
+                  <div class="row q">How is sensor feedback used to find the ball&rsquo;s position?</div>
+                  <div class="row q">How fast a disturbance can be corrected while keeping the ball centred?</div>
+                </div>
+              </div>
+
+              <div class="node sky">
+                <div class="node-head"><span class="ico">B</span>Physics &amp; Coding Angle</div>
+                <div class="node-body">
+                  <div class="row q">The ball has its own position and velocity once it hits the plate.</div>
+                  <div class="row q">Tilt angle changes both, so how can the controller influence them?</div>
+                  <div class="row q">How does tuning the PID values change how effective each tilt is?</div>
+                  <div class="row q">How long until the ball balances after its first throw?</div>
+                </div>
+              </div>
+            </div>
+
+            <p class="st-title">Show &amp; Tell</p>
+            <div class="st-strip">
+              <div class="st"><b>Working display</b><span>The robot balancing different types of balls.</span></div>
+              <div class="st"><b>Live data</b><span>Electronics showing the sensor data as it happens.</span></div>
+              <div class="st"><b>Tuning demo</b><span>Motors responding to tuning in real time.</span></div>
+            </div>
+          </div>
+
+          <div class="dq2">
+            <div class="dq2-head">
+              <span class="q" aria-hidden="true">?</span>
+              <div><h3>Driving Questions</h3><p>Ball Balancing Machine</p></div>
+            </div>
+            <ol class="qlist2">
+              <li>How does a ball balancing robot&rsquo;s response time and tilt precision affect its ability to keep a ping pong ball centred?</li>
+              <li>How does a ball balancing robot&rsquo;s tilt response time affect the fastest disturbance it can correct?</li>
+              <li>How does tuning a controller&rsquo;s PID values affect the time it takes for the ball to settle?</li>
+              <li>Which sensing method (camera, touch panel, etc.) lets a ball balancing robot track the ball most accurately, and why?</li>
+              <li>How do a ball&rsquo;s mass, size and internal or external structure change how a robot has to control it?</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- ================= PROJECT B: HAND WAVER 3000 ================= -->
+        <div class="proj">
+          <div class="banner">
+            <div class="art">
+              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#ill-robot"/></svg>
+              <img class="ph" src="images/handalancer.png" alt="Shadow Robot dexterous robotic hand" style="object-position: 50% 30%;" loading="lazy" />
+            </div>
+            <div class="txt">
+              <p class="tag">Project Idea B</p>
+              <h2>Hand Waver 3000</h2>
+              <p class="sub">How is physics involved in robotics, in both &ldquo;soft&rdquo; and &ldquo;hard&rdquo; applications?</p>
+            </div>
+          </div>
+
+          <div class="mm-panel">
+            <div class="grid4">
+              <div class="hub"><div class="circle">
+                <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#ill-robot"/></svg>
+                <img class="ph" src="images/handalancer.png" alt="" style="object-position: 25% 30%;" loading="lazy" />
+              </div></div>
+
+              <div class="node">
+                <div class="node-head"><span class="ico">1</span>Hard Robotics</div>
+                <div class="node-body">
+                  <div class="row"><b>Motor operation</b><span>Electromagnetic force and Fleming&rsquo;s left and right hand rules. Motors can sense force put on them, combined with code.</span></div>
+                  <div class="row"><b>Gears and torque</b><span>Servo gears increase force, and motor torque has to beat gravity.</span></div>
+                  <div class="row"><b>Gravity and FBDs</b><span>Cancel out gravity for segments at different orientations, including on an incline.</span></div>
+                  <div class="row"><b>Inverse kinematics (extension)</b><span>Forces and velocities from motor torques add up to turn circular motion into linear motion.</span></div>
+                </div>
+              </div>
+
+              <div class="node pink">
+                <div class="node-head"><span class="ico">2</span>Soft Robotics</div>
+                <div class="node-body">
+                  <div class="row"><b>Hydraulics and Pascal&rsquo;s principle</b><span>Hydraulic force is transferred into the hands and multiplied.</span><br><span class="formula">P = F/A &nbsp;&middot;&nbsp; F&#8321;/A&#8321; = F&#8322;/A&#8322;</span></div>
+                  <div class="row"><b>Flexible materials</b><span>Bending of flexible materials makes soft appendages work, and it interacts with the hydraulics.</span></div>
+                  <div class="row"><b>Stress-strain curves</b><span>Stress is normal force over area, and the curve shows the breaking force.</span></div>
+                  <div class="row q">How do hydraulics work using Pascal&rsquo;s law?</div>
+                </div>
+              </div>
+
+              <div class="node dark">
+                <div class="node-head"><span class="ico">A</span>Movement &amp; Motors</div>
+                <div class="node-body">
+                  <div class="row q">How do motors detect force pushed on them using vector summation and electromagnetic forces?</div>
+                  <div class="row q">How do motors deal with gravity and centre of mass when long extrusions are attached?</div>
+                </div>
+              </div>
+
+              <div class="node sky">
+                <div class="node-head"><span class="ico">B</span>Coding &amp; Controls</div>
+                <div class="node-body">
+                  <div class="row q">How does code detect force on the arm using breaking force?</div>
+                  <div class="row q">How does code use vector summation to turn rotation into linear extrusion?</div>
+                  <div class="row q">How does PID force feedback handle displacement and return the arm to place?</div>
+                </div>
+              </div>
+            </div>
+
+            <p class="st-title">Show &amp; Tell</p>
+            <div class="st-strip">
+              <div class="st"><b>Robotic arm</b><span>Hard motor and servo movement, using breaking force to detect outside forces.</span></div>
+              <div class="st"><b>Soft appendage</b><span>A tentacle-type piece showing how hydraulics make softer end effectors.</span></div>
+              <div class="st"><b>Combination</b><span>Soft and hard robotics working together in one build.</span></div>
+            </div>
+          </div>
+
+          <div class="dq2">
+            <div class="dq2-head">
+              <span class="q" aria-hidden="true">?</span>
+              <div><h3>Driving Questions</h3><p>Hand Waver 3000</p></div>
+            </div>
+            <div class="big-qs">
+              <div class="big-q">
+                <p class="t">Primary Question 1 &middot; Hard Robotics</p>
+                <p class="qq">How do forces, torque, gravity and electromagnetism govern the movement, lifting capacity and force detection of a rigid robotic arm?</p>
+                <ul>
+                  <li>Motor operation and electromagnetic forces</li>
+                  <li>Torque, gear ratios and lifting capacity</li>
+                  <li>Gravity, centre of mass and FBDs</li>
+                  <li>Sensors, force detection and feedback control</li>
+                </ul>
+              </div>
+              <div class="big-q alt">
+                <p class="t">Primary Question 2 &middot; Soft Robotics</p>
+                <p class="qq">How do hydraulic pressure and material properties determine the force, flexibility and movement of a soft robotic appendage?</p>
+                <ul>
+                  <li>Pascal&rsquo;s principle and force multiplication</li>
+                  <li>Pressure, force and piston area</li>
+                  <li>Stress, strain, bending and material failure</li>
+                  <li>Flexibility, gripping ability and control</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 &middot; Physics Passion Project</p>
+  </footer>
+
+  <button class="to-top" id="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+  </button>
+
+  <script src="js/photos.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>
