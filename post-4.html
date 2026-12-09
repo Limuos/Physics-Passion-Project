@@ -11,6 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:wght@400;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="post-3.css" />
+  <link rel="stylesheet" href="post-4.css" />
 </head>
 
 <body>
@@ -40,11 +42,99 @@
 
   <main id="main" tabindex="-1">
     <section class="page active" id="post-4" data-title="Post 4">
+
+      <p class="eyebrow">Robot Arm</p>
       <h1 class="page-title">Post 4</h1>
       <p class="meta">Posted: Month DD, YYYY</p>
-      <div class="prose">
-        <h2>Heading goes here</h2>
-        <p>Write your fourth post here. Replace this text with your own.</p>
+
+      <div class="rs">
+
+        <div class="rs-hero" style="margin-top:2.5rem">
+          <p class="tag">Robot Arm</p>
+          <h2>Physics Principles &amp; Electronics</h2>
+          <p class="sub">A robot arm with base, shoulder, elbow and wrist joints plus an end effector: the physics we could talk about, the electronics behind it, and the questions that would drive the work.</p>
+          <div class="chips">
+            <span><b>3</b>physics principles</span>
+            <span><b>3</b>ways to control it</span>
+            <span><b>4</b>joints</span>
+            <span><b>2</b>driving questions</span>
+          </div>
+        </div>
+
+        <div class="rs-block">
+          <div class="section-head"><h2>Physics Principles to Talk About</h2><span class="rule" aria-hidden="true"></span></div>
+          <div class="mm-panel">
+            <div class="p4-grid">
+              <div class="node">
+                <div class="node-head"><span class="ico">1</span>Kinematics (Forward &amp; Inverse)</div>
+                <div class="node-body">
+                  <div class="row"><b>Forward kinematics</b><span>Calculating the position and orientation of the end effector from the angles we already know at the other joints.</span></div>
+                  <div class="row"><b>Inverse kinematics</b><span>Working out the angles the base, shoulder, elbow and wrist joints need so the claw can reach its desired 3D coordinate in space.</span></div>
+                  <div class="row"><b>Joints change together</b><span>Each joint is its own equation that changes in parallel with the others, which causes lots of problems when working with multiple degrees of freedom (DOFs).</span></div>
+                </div>
+              </div>
+              <div class="node pink">
+                <div class="node-head"><span class="ico">2</span>Forces &amp; Torque</div>
+                <div class="node-body">
+                  <div class="row"><b>Fighting gravity</b><span>Every joint exerts a rotational force to overcome gravity and hold up the weight of everything linked to it.</span></div>
+                  <div class="row"><b>Extended arm</b><span>Torque increases significantly at the shoulder and base joints when the arm is fully extended outwards.</span></div>
+                  <div class="row"><b>Motor choice</b><span>With the lever at its maximum stretch, the base and shoulder motors need to withstand the weight and force far more than the wrist and end effector motors do.</span></div>
+                </div>
+              </div>
+              <div class="node sky">
+                <div class="node-head"><span class="ico">3</span>Stress, Strain &amp; Materials</div>
+                <div class="node-body">
+                  <div class="row"><b>Holding its shape</b><span>The 3D printed arm needs to keep its shape and structure while moving and supporting the rest of the arm.</span></div>
+                  <div class="row"><b>Filament and infill</b><span>Types of filament and infill percentages, and how each handles stress and tensile strength.</span></div>
+                  <div class="row"><b>Flexible end effector</b><span>The end effector will likely be flexible, so we can map stress and strain to it as well.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rs-block">
+          <div class="section-head"><h2>Electronics Aspect</h2><span class="rule" aria-hidden="true"></span></div>
+          <div class="mm-panel">
+            <div class="p4-grid">
+              <div class="node">
+                <div class="node-head"><span class="ico">A</span>Manual control</div>
+                <div class="node-body">
+                  <div class="row"><b>Joysticks or buttons</b><span>A microcontroller reading joysticks or buttons to control the arm&rsquo;s joints.</span></div>
+                </div>
+              </div>
+              <div class="node pink">
+                <div class="node-head"><span class="ico">B</span>Live hand modelling</div>
+                <div class="node-body">
+                  <div class="row"><b>Joints mirror ours</b><span>The robot&rsquo;s joints map to our own in real time.</span></div>
+                  <div class="row"><b>Cameras and software</b><span>Needs several cameras with OpenCV and MediaPipe running on a computer, or on an ESP if necessary.</span></div>
+                </div>
+              </div>
+              <div class="node dark">
+                <div class="node-head"><span class="ico">C</span>Machine learning</div>
+                <div class="node-body">
+                  <div class="row"><b>Training data</b><span>Depends on whether it&rsquo;s a pre-trained model or one that learns in real time.</span></div>
+                  <div class="row"><b>Learning to see</b><span>Recognises objects, and actively learns and reevaluates.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rs-block">
+          <div class="section-head"><h2>Potential Driving Questions</h2><span class="rule" aria-hidden="true"></span></div>
+          <div class="dq2">
+            <div class="dq2-head">
+              <span class="q" aria-hidden="true">?</span>
+              <div><h3>Driving Questions</h3><p>Robot Arm</p></div>
+            </div>
+            <ol class="qlist2">
+              <li>How do changes in the center of mass during arm extensions affect the required torque calculations for the shoulder and base motors?</li>
+              <li>How can inverse kinematics algorithms be optimized to ensure smooth, natural-like planning without shaky or jerk-like movements?</li>
+            </ol>
+          </div>
+        </div>
+
       </div>
     </section>
   </main>

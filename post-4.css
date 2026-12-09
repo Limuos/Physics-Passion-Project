@@ -1,0 +1,4 @@
+/* ================= Post 4: Robot Arm ================= */
+.p4-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; align-items: start; }
+.p4-grid .node { height: 100%; }
+@media (max-width: 900px) { .p4-grid { grid-template-columns: 1fr; } }
